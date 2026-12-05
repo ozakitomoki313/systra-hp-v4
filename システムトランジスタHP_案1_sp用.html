@@ -505,9 +505,16 @@ ul,ol{list-style:none}
   .js .drone{animation-name:fade,drift-sm}  /* 画面が狭いので、左右に揺れる幅を小さくして端で切れないようにする */
     .kv__illust--sp{display:block;position:relative;top:auto;aspect-ratio:9/16;width:100%;margin-top:var(--header)}
   .kv__body{position:absolute;left:var(--side);right:var(--side);top:44%;bottom:auto;max-width:none}
-  /* スマホ版の絵が届くまで：PC版の絵を短めに切り取り、見出しは絵の下に置く */
-  .kv__illust--sp.is-fallback{aspect-ratio:4/5}
+  /* スマホ版の絵が届くまで：PC版の絵を切り取らずに全体を見せ、ピンとドローンもそのまま載せる（建物が切れたり、ピンの位置がずれたりしないように）。見出しは絵の下に置く */
+  .kv__illust--sp.is-fallback{display:none}
+  .kv:has(.kv__illust--sp.is-fallback) .kv__illust:not(.kv__illust--sp){display:block;top:auto;width:125%;margin:calc(var(--header) + 12px) 0 0 -17.5%}  /* 少し大きく見せ、ピンの無い左端（絵の14%まで）と右端だけを切る */
+  .kv:has(.kv__illust--sp.is-fallback) .kv__pins{display:block}
   .kv__illust--sp.is-fallback ~ .kv__body{position:static;margin:28px var(--side) 0}
+  /* 狭い画面用のピン：名前を印の上にのせて、右端の「採用情報」が画面からはみ出さないようにする */
+  .pin{flex-direction:column;align-items:center;gap:2px;translate:-50% -100%}
+  .pin__label{order:-1;align-self:auto;margin-top:0;padding:3px 8px 4px;font-size:11px}
+  .pin__mark{width:22px}
+  .drone--kv{left:47%;top:1%;width:46px}  /* 「会社概要」と「事業内容」のピンの間を飛ぶ */
   .kv__illust--sp.is-fallback ~ .kv__body::before{display:none}
   .intro__grid{grid-template-columns:1fr}
   .tiles{justify-content:center;padding-left:0;margin-top:40px}
