@@ -436,6 +436,7 @@ ul,ol{list-style:none}
 @keyframes settle{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
 @keyframes pinDrop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+@keyframes drift-sm{0%{transform:translate(-16px,4px)}50%{transform:translate(4px,-6px)}100%{transform:translate(18px,2px)}}
 @keyframes drift{0%{transform:translate(-50px,6px)}50%{transform:translate(10px,-10px)}100%{transform:translate(60px,4px)}}
 @keyframes hover{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -499,7 +500,8 @@ ul,ol{list-style:none}
   .kv{min-height:0;aspect-ratio:auto;padding-bottom:40px}
   .kv__illust{position:relative;display:none}
   .kv__pins{display:none}
-  .drone--phd{right:6%;top:calc(var(--header) + 8px);width:56px}
+  .drone--phd{right:20%;top:calc(var(--header) + 16px);width:52px}
+  .js .drone{animation-name:fade,drift-sm}  /* 画面が狭いので、左右に揺れる幅を小さくして端で切れないようにする */
     .kv__illust--sp{display:block;position:relative;top:auto;aspect-ratio:9/16;width:100%;margin-top:var(--header)}
   .kv__body{position:absolute;left:var(--side);right:var(--side);top:44%;bottom:auto;max-width:none}
   /* スマホ版の絵が届くまで：PC版の絵を短めに切り取り、見出しは絵の下に置く */
@@ -515,11 +517,12 @@ ul,ol{list-style:none}
   .strengths{padding-bottom:60px}
   .signs{grid-template-columns:1fr;gap:12px;width:min(100%,360px);margin-inline:auto}
   .sign:nth-child(n){translate:0 0}
-  .sign:nth-child(odd){align-self:start;margin-right:12%}
-  .sign:nth-child(even){align-self:end;margin-left:12%}
   .guide__road{display:none}
+  /* 背景の形は横長の画面用。縦長に引き伸ばすと下が垂れるので、スマホでは上から下へ色が変わる面にする */
+  .guide__blob{display:none}
+  .guide{background:linear-gradient(180deg,var(--c-ground) 0%,#cfe8fa 30%,#e6f3fc 75%,#fff 100%)}
   .news__grid{grid-template-columns:1fr;gap:24px}
-  .news__illust{width:100%}
+  .news__illust{width:100%;margin-top:16px}
   .footer__grid{grid-template-columns:1fr;padding-right:0}
   .fnav{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer__illust{position:relative;right:auto;width:100%;margin-top:40px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 80%,transparent 100%)}
